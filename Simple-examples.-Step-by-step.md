@@ -36,7 +36,7 @@ But now outside all environments.
 ```
 Note that `@TexBeginEnd NAME` option has the same effect that `@Begin "\\begin{NAME}" @End "\\end{NAME}"`
 
-### @Math option
+### Math option
 `@Math` option says that everything in environment is in math mode.
 Math commands will be replaced only in `@Math` mode:
 ```ttex
