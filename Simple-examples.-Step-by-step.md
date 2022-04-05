@@ -1,5 +1,5 @@
 ## Environments
-- Non LaTeX example:
+- Useless, but I hope demonstrative example:
 ```ttex
 @Define
   @Environments
@@ -33,3 +33,4 @@ But now outside all environments.
 \end{foo}
 But now outside all environments.
 ```
+Note that `@TexBeginEnd NAME` option has the same effect that `@Begin "\\begin{NAME}" @End "\\end{NAME}"`
