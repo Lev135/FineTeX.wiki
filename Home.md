@@ -36,4 +36,7 @@ All you need now is to compile the resulting file in any way you like. For examp
 pdflatex hello.tex
 ```
 Then `hello.pdf` file will be created. If you open it, you will see:
+
 ![image](https://user-images.githubusercontent.com/35816057/161826458-017af7e4-2dd0-492e-8d37-80f7ce40d2f5.png)
+
+## What we have done?
