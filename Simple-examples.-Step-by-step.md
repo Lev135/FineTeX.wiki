@@ -64,7 +64,7 @@ Math commands will be replaced only in `@Math` mode:
 ```
 
 ## Prefs
-### itemize
+### Itemize
 Itemize is one of the simplest example of Prefs usage. Each item started with `- ` (with mandatory space after '-'). Consequent lines are grouped in `itemize` TeX environment (`@TexBeginEnd "itemize"`) and each element will be prefixed by `\item` (`@Pref "\\item"`)
 ```ttex
 @Define
