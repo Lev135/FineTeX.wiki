@@ -34,3 +34,28 @@ But now outside all environments.
 But now outside all environments.
 ```
 Note that `@TexBeginEnd NAME` option has the same effect that `@Begin "\\begin{NAME}" @End "\\end{NAME}"`
+
+## Math mode
+```ttex
+@Define
+  @Environments
+    MathEquation        = @TexBeginEnd "equation" @Math
+    WithoutMathEquation = @TexBeginEnd "equation"
+  @MathCommands
+    >=    = "\\geq"
+
+@MathEquation
+  a >= b >= c
+
+@WithoutMathEquation
+  a >= b >= c
+```
+```tex
+\begin{equation}
+  a \geq b \geq c
+\end{equation}
+
+\begin{equation}
+  a >= b >= c
+\end{equation}
+```
