@@ -53,4 +53,4 @@ Here we have defined only two environments...
 It is recommended to use VSCode for working with `.ttex`. More about it you can find [here](https://github.com/Lev135/latex-generator/wiki/Using-VSCode-as-an-IDE-for-writing-document)
 
 # More examples
-More examples may be found on [Simple examples. Step by step](https://github.com/Lev135/latex-generator/wiki/Simple-examples.-Step-by-step#environments)
+More examples may be found in [Simple examples. Step by step](https://github.com/Lev135/latex-generator/wiki/Simple-examples.-Step-by-step#environments)
