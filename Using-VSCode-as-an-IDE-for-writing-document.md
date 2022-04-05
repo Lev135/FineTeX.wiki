@@ -24,7 +24,7 @@ Installation process is very simple, but if you have a difficults, you can follo
 4. Copy `texgen` into your working folder 
 (by the present moment relative import paths are counted from the `texgen` executable
 rather then from source file, so we recomend to copy `texgen` into all your working directories).
-5. Open terminal (Ctrl + `\``)
+5. Open terminal (`Ctrl + ~`)
 6. Run `./texgen hello.tex`
 7. Select the generated `hello.tex` file in explorer panel and ensure that was generated:
 ```tex
@@ -45,7 +45,7 @@ rather then from source file, so we recomend to copy `texgen` into all your work
 
 After the first build extension should rebuild `.pdf` file automatically, when `.tex` file 
 changed. So you won't have to open `.tex` file. However `./texgen` should be run manually.
-It's highly recomended to use `Ctrl+\`` for opening/closing terminal and up arrow in terminal to repeat the last command
+It's highly recomended to use `Ctrl + ~` for opening/closing terminal and up arrow in terminal to repeat the last command
 
 # Working with Unicode
 All you need to use unicode symbols --- install Unicode Latex extension. 
