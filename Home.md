@@ -5,7 +5,7 @@ Welcome to the latex-generator wiki!
 First of all you need to have a translator of from `.ttex` format to `.tex`. This is a command tool called `texgen`. If you are using Windows operating system, you can download binary of the latest version of it from the [release page](https://github.com/Lev135/latex-generator/releases/). You can find an archieve with source code there too.
 ## Hello, LaTeX
 Create the file `hello-tex.ttex` with the following code:
-```
+```ttex
 @Define
   @Environments
     Document = @TexBeginEnd "document"
@@ -40,3 +40,42 @@ Then `hello.pdf` file will be created. If you open it, you will see:
 ![image](https://user-images.githubusercontent.com/35816057/161826458-017af7e4-2dd0-492e-8d37-80f7ce40d2f5.png)
 
 ## What we have done?
+Let's go through our first programm. First of all there was the block of definitions.
+```
+@Define
+  @Environments
+    Document = @TexBeginEnd "document"
+    Tex      = @Verb
+```
+It should be the first block (or, in more LaTeX terminology, environment) in the file. 
+There can be some types of definitions: Environemts, Prefs and MathCommands.
+Here we have defined only two environments...
+
+## More complex example
+- empty lines separate pref groups:
+```ttex
+@Define
+  @Prefs
+    -        = @TexBeginEnd "itemize" @Pref "\\item"
+
+- one
+- two
+- three
+
+- first
+- second
+- third
+```
+```tex
+\begin{itemize}
+  \item one
+  \item two
+  \item three
+\end{itemize}
+
+\begin{itemize}
+  \item first
+  \item second
+  \item third
+\end{itemize}
+```
