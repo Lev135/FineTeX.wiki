@@ -1,5 +1,3 @@
-Welcome to the latex-generator wiki!
-
 # Getting started
 ## Instalation
 First of all you need to have a translator of from `.ttex` format to `.tex`. This is a command tool called `texgen`. If you are using Windows operating system, you can download binary of the latest version of it from the [release page](https://github.com/Lev135/latex-generator/releases/). You can find an archieve with source code there too.
