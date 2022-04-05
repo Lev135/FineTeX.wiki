@@ -49,5 +49,8 @@ It should be the first block (or, in more LaTeX terminology, environment) in the
 There can be some types of definitions: Environemts, Prefs and MathCommands.
 Here we have defined only two environments...
 
+# Editors and extensions
+It is recommended to use VSCode for working with `.ttex`. More about it you can find [here](https://github.com/Lev135/latex-generator/wiki/Using-VSCode-as-an-IDE-for-writing-document)
+
 # More examples
 More examples may be found on [Simple examples. Step by step](https://github.com/Lev135/latex-generator/wiki/Simple-examples.-Step-by-step#environments)
