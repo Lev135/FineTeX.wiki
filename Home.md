@@ -51,31 +51,5 @@ It should be the first block (or, in more LaTeX terminology, environment) in the
 There can be some types of definitions: Environemts, Prefs and MathCommands.
 Here we have defined only two environments...
 
-## More complex example
-- empty lines separate pref groups:
-```ttex
-@Define
-  @Prefs
-    -        = @TexBeginEnd "itemize" @Pref "\\item"
-
-- one
-- two
-- three
-
-- first
-- second
-- third
-```
-```tex
-\begin{itemize}
-  \item one
-  \item two
-  \item three
-\end{itemize}
-
-\begin{itemize}
-  \item first
-  \item second
-  \item third
-\end{itemize}
-```
+# More examples
+More examples may be found on [Simple examples. Step by step](https://github.com/Lev135/latex-generator/wiki/Simple-examples.-Step-by-step#environments)
