@@ -1,7 +1,47 @@
+## Paragraphs
+As well as in LaTeX .ttex file consists of paragraphs, separated by empty lines and wrapped 
+in some environments. So we start from them. 
+```
+First paragraph
+on two lines
+
+
+Second paragraph
+on three
+lines
+
+And this paragraph
+  will be splitted,
+  because it has incorrect
+indentation
+```
+```tex
+First paragraph on two lines
+
+Second paragraph on three lines
+
+And this paragraph
+will be splitted, because it has incorrect
+indentation
+```
+As you can see, translator automatically reformats the text. 
+The length of a line in output is limited by 100 charecters by default.
+In the last paragraph only 2 and 3 lines were merged. 
+The reason is that for the translator it is not one paragraph but three in accordance with indentation.
+All lines of a paragraph must have the same indentation.
+### Inline math
+```
+This is inline formula: `a + b = c`.
+```
+```tex
+This is inline formula: $a + b = c$.
+```
+NB: Inline formula in `.ttex` format can't be splitted in several lines.
+
 ## Environments
 ### Foo-bar-baz example
 Useless, but I hope demonstrative example:
-```ttex
+```
 @Define
   @Environments
     Foo     = @TexBeginEnd "foo"
@@ -39,7 +79,7 @@ Note that `@TexBeginEnd NAME` option has the same effect that `@Begin "\\begin{N
 ### Math option
 `@Math` option says that everything in environment is in math mode.
 Math commands will be replaced only in `@Math` mode:
-```ttex
+```
 @Define
   @Environments
     MathEquation        = @TexBeginEnd "equation" @Math
@@ -63,10 +103,35 @@ Math commands will be replaced only in `@Math` mode:
 \end{equation}
 ```
 
+### Environments with arguments
+`@Section` is one of the most common examples here. 
+`@Frame` added just for demonstrating environment with many arguments.
+The only type of arguments for this time is `String`.
+```
+@Define
+  @Environments
+    Section (name : String) = @Begin "\\section{$name}"
+    Frame (start : String) (stop : String) = @Begin "Starting: $start" @End "Finishing: $stop"
+
+@Section "Frame example"
+  @Frame "we have no apples yet" "there are two apples now!!!"
+    First apple found!
+
+    Second apple found!
+```
+```tex
+\section{Frame example}
+  Starting: we have no apples yet
+    First apple found!
+
+    Second apple found!
+  Finishing: there are two apples now!!!
+```
+
 ## Prefs
 ### Itemize
 Itemize is one of the simplest example of Prefs usage. Each item started with `- ` (with mandatory space after '-'). Consequent lines are grouped in `itemize` TeX environment (`@TexBeginEnd "itemize"`) and each element will be prefixed by `\item` (`@Pref "\\item"`)
-```ttex
+```
 @Define
   @Prefs
     - = @TexBeginEnd "itemize" @Pref "\\item"
@@ -101,7 +166,7 @@ Some text
 Note, that prefix should be indented more than surrounding paragraphs so as not to be merged with them. Items of one prefix group should have identical indentation and there should be no empty lines between them.
 
 ### Separating pref groups by empty lines
-```ttex
+```
 @Define
   @Prefs
     -  = @TexBeginEnd "itemize" @Pref "\\item"
@@ -129,7 +194,7 @@ Note, that prefix should be indented more than surrounding paragraphs so as not 
 ```
 ### Separator option
 `@Sep` option can be used, for example, in `align*` to insert separator `\\` after each line
-```ttex
+```
 @Define
   @Prefs
     >  = @TexBeginEnd "align*" @Sep "\\\\" @Math
@@ -150,4 +215,52 @@ Next text
   a + b &= c\\
   d &= e + f
 \end{align*}
+```
+
+## Math commands
+```
+@Define
+  @Environments
+    Equation  = @TexBeginEnd "equation" @Math
+    Equation' = @TexBeginEnd "equation"
+  @Prefs
+    > = @TexBeginEnd "align" @Sep "\\\\" @Math
+    ] = @TexBeginEnd "align" @Sep "\\\\"
+  @MathCommands
+    <= = "\\geq"
+
+First of all, in paragraphs. Math commands will be replaced in inline math only:
+`a <= b` works, but this <= will not be replaced.
+
+@Equation
+  a^2 + b^2 <= c^2
+@Equation'
+  a^2 + b^2 <= c^2
+
+And in prefs:
+  > a^2 + b^2 <= c^2
+  ] a^2 + b^2 <= c^2
+```
+### Unicode symbols
+```
+@Define
+  @MathCommands
+    ∀ = "\\forall"
+    ∃ = "\\exists"
+    δ = "\\delta"
+    ϵ = "\\epsilon"
+    -> = "\\rightarrow"
+    => = "\\Rightarrow"
+  @Prefs
+    > = @TexBeginEnd "align" @Sep "\\\\" @Math
+
+The function `f` has a limit `y` when `x -> x_0` iff
+  > ∀ϵ > 0 ∃δ > 0 : ∀x (|x - x_0| < δ => |f(x) - y| < ϵ)
+```
+```tex
+The function $f$ has a limit $y$ when $x \rightarrow x_0$ iff
+\begin{align}
+  \forall\epsilon > 0 \exists\delta > 0 : \forall x (|x - x_0| < \delta \Rightarrow |f(x) - y| <
+  \epsilon)
+\end{align}
 ```
