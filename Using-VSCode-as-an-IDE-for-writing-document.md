@@ -48,5 +48,5 @@ changed. So you won't have to open `.tex` file. However `./texgen` should be run
 It's highly recomended to use `Ctrl + ~` for opening/closing terminal and up arrow in terminal to repeat the last command
 
 # Working with Unicode
-All you need to use unicode symbols --- install Unicode Latex extension. 
+All you need to use unicode symbols -- install Unicode Latex extension. 
 After the extension installed you can type unicode charecters as LaTeX commands and accepting hints by pressing enter.
