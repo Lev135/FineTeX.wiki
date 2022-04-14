@@ -1,6 +1,10 @@
 # Getting started
 ## Instalation
 First of all you need to have a translator of from `.ttex` format to `.tex`. This is a command tool called `texgen`. If you are using Windows operating system, you can download binary of the latest version of it from the [release page](https://github.com/Lev135/latex-generator/releases/). You can find an archieve with source code there too.
+
+The most recent version can be downloaded from [google drive](https://drive.google.com/drive/folders/1xfkIYxYwzOEv2HHb5KPalK1Mz7yL_DCC?usp=sharing).
+There are only ubuntu (`texgen`) and windows (`texgen.exe`) versions now.
+
 ## Hello, LaTeX
 Create the file `hello-tex.ttex` with the following code:
 ```ttex
