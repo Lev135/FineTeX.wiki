@@ -128,6 +128,46 @@ The only type of arguments for this time is `String`.
   Finishing: there are two apples now!!!
 ```
 
+### `@Verb` option
+
+```
+@Define 
+  @Environments
+    Tex       = @Verb
+    Verbatim  = @TexBeginEnd "verbatim" @Verb
+    Document  = @TexBeginEnd "document"
+
+@Tex
+  % Include packages in `@Tex` environment to 
+  % prevent translator working with them as paragraph 
+  \documentclass[12pt,a4paper,oneside]{article}
+  \usepackage[utf8]{inputenc}
+
+@Document
+  Hello, \LaTeX!
+  @Verbatim
+    \begin{enumerate}
+      \item one
+      \item two
+    \end{enumerate}
+```
+```tex
+% Include packages in `@Tex` environment to 
+% prevent translator working with them as paragraph 
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[utf8]{inputenc}
+
+\begin{document}
+  Hello, \LaTeX!
+  \begin{verbatim}
+    \begin{enumerate}
+      \item one
+      \item two
+    \end{enumerate}
+  \end{verbatim}
+\end{document}
+```
+
 ## Prefs
 ### Itemize
 Itemize is one of the simplest example of Prefs usage. Each item started with `- ` (with mandatory space after '-'). Consequent lines are grouped in `itemize` TeX environment (`@TexBeginEnd "itemize"`) and each element will be prefixed by `\item` (`@Pref "\\item"`)
