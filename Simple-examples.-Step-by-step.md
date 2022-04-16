@@ -135,6 +135,7 @@ The only type of arguments for this time is `String`.
   @Environments
     Tex       = @Verb
     Verbatim  = @TexBeginEnd "verbatim" @Verb
+    Verbatim' = @TexBeginEnd "verbatim" @VerbIndent
     Document  = @TexBeginEnd "document"
 
 @Tex
@@ -144,12 +145,20 @@ The only type of arguments for this time is `String`.
   \usepackage[utf8]{inputenc}
 
 @Document
-  Hello, \LaTeX!
+  Hello, \LaTeX! \\
+  Verbatim with extra indentation and spaces
   @Verbatim
     \begin{enumerate}
       \item one
       \item two
     \end{enumerate}
+  Verbatim without extra indentation and spaces
+  @Verbatim'
+    \begin{enumerate}
+      \item one
+      \item two
+    \end{enumerate}
+  looks much greater!) 
 ```
 ```tex
 % Include packages in `@Tex` environment to 
@@ -158,13 +167,21 @@ The only type of arguments for this time is `String`.
 \usepackage[utf8]{inputenc}
 
 \begin{document}
-  Hello, \LaTeX!
+  Hello, \LaTeX! \\ Verbatim with extra indentation and spaces
   \begin{verbatim}
     \begin{enumerate}
       \item one
       \item two
     \end{enumerate}
   \end{verbatim}
+  Verbatim without extra indentation and spaces
+\begin{verbatim}
+\begin{enumerate}
+  \item one
+  \item two
+\end{enumerate}
+\end{verbatim}
+  looks much greater!)
 \end{document}
 ```
 
