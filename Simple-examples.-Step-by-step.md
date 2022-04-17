@@ -274,6 +274,44 @@ Next text
 \end{align*}
 ```
 
+### `@NoPrefInside` option
+There is something a bit painful in our definition of `>` for `align` environment above.
+For example, if we try to translate this code:
+```
+@Define
+  @Prefs
+    >  = @TexBeginEnd "align*" @Sep "\\\\" @Math
+
+Long equation
+  > a_1 + a_2 + a_3 + a_4
+        + a_5 + a_6 + a_7
+```
+we'll get an error:
+```
+  |
+7 |         + a_5 + a_6 + a_7
+  |           ^
+Unexpected prefix: +
+```
+If we want to use prefixes in `align` the only way to fix it is to place 
+empty curly brackets before `+`:
+```
+...
+  > a_1 + a_2 + a_3 + a_4
+      {}+ a_5 + a_6 + a_7
+```
+But if we know, that there should be *no* prefixes in `align` environment
+we can inform translator about this adding `@NoPrefInside` option to definition:
+```
+@Define
+  @Prefs
+    >  = @TexBeginEnd "align*" @Sep "\\\\" @Math @NoPrefInside
+
+Long equation
+  > a_1 + a_2 + a_3 + a_4
+        + a_5 + a_6 + a_7
+```
+
 ## Math commands
 ```
 @Define
